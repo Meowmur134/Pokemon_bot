@@ -14,6 +14,7 @@ class Pokemon:
         self.img = self.get_img()
         self.name = self.get_name()
         self.shiny_img = self.get_shiny_img()
+        self.level = self.get_level()
 
         Pokemon.pokemons[pokemon_trainer] = self
 
@@ -46,6 +47,9 @@ class Pokemon:
         else:
             return "https://assetsio.gnwcdn.com/Pokemon_Shiny_Pikachu.jpg?width=2048&height=2048&fit=bounds&quality=85&format=jpg&auto=webp"
 
+    def get_level(self):
+        return (int(randint(1, 21)))
+
     # Метод класса для получения информации
     def info(self):
         return f"Имя твоего покеомона: {self.name}"
@@ -54,5 +58,10 @@ class Pokemon:
     def show_img(self):
         return self.img
 
+    # Метод класса для получения блестящей картинки покемона
     def show_shiny_img(self):
         return self.shiny_img
+
+    # Метод класса для получения случайного уровня покемона
+    def show_level(self):
+        return f"Уровень твоего покемона: {self.level}"
