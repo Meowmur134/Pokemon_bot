@@ -15,8 +15,22 @@ class Pokemon:
         self.name = self.get_name()
         self.shiny_img = self.get_shiny_img()
         self.level = self.get_level()
+        self.hp = self.get_hp()
+        self.power = self.get_power()
 
         Pokemon.pokemons[pokemon_trainer] = self
+
+    def attack(self, enemy):
+        if isinstance(enemy, Wizard):  # Проверка на то, что enemy является типом данных Wizard (является экземпляром класса Волшебник)
+            chance = randint(1, 5)
+            if chance == 1:
+                return "Покемон-волшебник применил щит в сражении"
+        if enemy.hp > self.dmg:
+            enemy.hp -= self.dmg
+            return f"Сражение @{self.pokemon_trainer} с @{enemy.pokemon_trainer}"
+        else:
+            enemy.hp = 0
+            return f"Победа @{self.pokemon_trainer} над @{enemy.pokemon_trainer}! "
 
     # Метод для получения картинки покемона через API
     def get_img(self):
@@ -48,11 +62,17 @@ class Pokemon:
             return "https://assetsio.gnwcdn.com/Pokemon_Shiny_Pikachu.jpg?width=2048&height=2048&fit=bounds&quality=85&format=jpg&auto=webp"
 
     def get_level(self):
-        return (int(randint(1, 21)))
+        return (randint(1, 21))
+
+    def get_hp(self):
+        return (randint(100, 201))
+
+    def get_power(self):
+        return (randint(25, 51))
 
     # Метод класса для получения информации
     def info(self):
-        return f"Имя твоего покеомона: {self.name}"
+        return f"Имя твоего покемона: {self.name}"
 
     # Метод класса для получения картинки покемона
     def show_img(self):
@@ -65,3 +85,26 @@ class Pokemon:
     # Метод класса для получения случайного уровня покемона
     def show_level(self):
         return f"Уровень твоего покемона: {self.level}"
+
+    def show_hp(self):
+        return f"Здоровье твоего покемона: {self.hp}"
+
+    def show_power(self):
+        return f"Сила твоего покемона: {self.power}"
+
+
+class Fighter(Pokemon):
+    def attack(self, enemy):
+        super_power = randint(5, 15)
+        self.power += super_power
+        result = super().attack(enemy)
+        self.power -= super_power
+        return result + f"\nБоец применил супер-атаку силой:{super_power}"
+
+
+class Wizard(Pokemon):
+    def attack(self, enemy):
+        duper_power = randint(1, 6)
+        self.power += duper_power
+        result = super().attack(enemy)
+        return result + f"\nВолшебник применил наращивание силы:{duper_power}"
