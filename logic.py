@@ -25,8 +25,8 @@ class Pokemon:
             chance = randint(1, 5)
             if chance == 1:
                 return "Покемон-волшебник применил щит в сражении"
-        if enemy.hp > self.dmg:
-            enemy.hp -= self.dmg
+        if enemy.hp > self.power:
+            enemy.hp -= self.power
             return f"Сражение @{self.pokemon_trainer} с @{enemy.pokemon_trainer}"
         else:
             enemy.hp = 0
@@ -72,7 +72,7 @@ class Pokemon:
 
     # Метод класса для получения информации
     def info(self):
-        return f"Имя твоего покемона: {self.name}"
+        return f"Имя покемона: {self.name}"
 
     # Метод класса для получения картинки покемона
     def show_img(self):
@@ -84,13 +84,13 @@ class Pokemon:
 
     # Метод класса для получения случайного уровня покемона
     def show_level(self):
-        return f"Уровень твоего покемона: {self.level}"
+        return f"Уровень покемона: {self.level}"
 
     def show_hp(self):
-        return f"Здоровье твоего покемона: {self.hp}"
+        return f"Здоровье покемона: {self.hp}"
 
     def show_power(self):
-        return f"Сила твоего покемона: {self.power}"
+        return f"Сила покемона: {self.power}"
 
 
 class Fighter(Pokemon):
